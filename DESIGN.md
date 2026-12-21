@@ -92,4 +92,18 @@ labelled as such.
 
 ## 10. Amendments
 
-(none yet)
+A1 (recorded before the first out-of-sample run). Exact test statistics and p-value conventions, fixed in advance:
+- H1: statistic = std(MV-S net) - std(EW net), monthly; two-sided bootstrap p.
+- H2: statistic = ES95(CVaR net) - ES95(EW net), Rockafellar-Uryasev ES on the empirical distribution; one-sided p for
+  statistic < 0.
+- H3: statistic = Sharpe(RP net) - Sharpe(EW net); two-sided p.
+- H4: statistic = Sharpe(MV-H net) - Sharpe(EW net); one-sided p for statistic < 0.
+- H5: statistic = Sharpe(MV-S band net) - Sharpe(MV-S monthly net) + 0.05; one-sided p for statistic > 0 (the Sharpe
+  loss is less than 0.05). The 30% turnover reduction is reported with its bootstrap interval as a threshold check,
+  not a test.
+- H6: MV-S alpha from the four-factor regression on net excess returns; H0 alpha <= 0, one-sided p from the
+  Newey-West t-statistic (12 lags). A small p refutes the hypothesis.
+- Bootstrap: stationary, mean block 12 months, B = 2000, seed 0. Family correction: Benjamini-Hochberg over the six
+  primary p-values.
+- Subperiod and cost sensitivities are reported without a test. The primary run uses 10 bp costs.
+

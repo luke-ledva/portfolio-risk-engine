@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio_risk"
+version = "0.1.0"
+description = "Portfolio risk and capital allocation engine on French industry portfolios"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<2.0",
+    "pandas>=2.2,<2.3",
+    "scipy>=1.13,<1.14",
+    "scikit-learn>=1.5,<1.6",
+    "matplotlib>=3.9,<3.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+filterwarnings = ["error"]
