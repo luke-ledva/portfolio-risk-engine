@@ -14,7 +14,7 @@ factor exposures, and does a cost-aware rebalancing rule keep most of it?
   files are the ones recorded in `data/raw/source_MANIFEST_from_quantitative-investment-research.json` (SHA-256 checked
   in `scripts/verify_data.py`). Files are not committed; `data/` is gitignored.
 - **Factors:** Mkt-RF, SMB, HML, RF (Fama-French three-factor file) and Mom (momentum file), monthly.
-- **Sample:** all months in which all 30 industries are present, starting 1926-07. Missing values (-99.99, -999) are
+- **Sample:** all months in which all 30 industries are present, starting 1927-01 (see A2). Missing values (-99.99, -999) are
   treated as missing, not zero.
 - **Known limits:** these are index-like portfolios, not tradeable instruments. They have no expense ratio, no
   market-impact model, and monthly data only. Returns after costs are therefore a model, not an achievable record.
@@ -24,7 +24,7 @@ factor exposures, and does a cost-aware rebalancing rule keep most of it?
 - Estimation window: trailing 120 months, using only data up to the month before the rebalance.
 - Rebalance: at the close of each month, to weights estimated on information through the prior month.
 - Out-of-sample (OOS) period: the first month after the first full estimation window through the last month of data.
-  Primary result: full OOS period. Robustness: 1976-2025 and 1990-2025.
+  Primary result: full OOS period. Robustness: 1976-onward and 1990-onward (through 2026-09).
 - Weights drift between rebalances (buy-and-hold). Turnover is measured against the drifted weights.
 - Parameters are fixed in this document, not tuned on the OOS period. Shrinkage and the window length are not searched.
 
@@ -62,7 +62,7 @@ Each optimized strategy is run in two rebalancing modes:
   alpha and loadings.
 - Historical stress: realized OOS path returns over six episodes available in the OOS period (1987-10, 1990-07 to
   1990-09, 2000-03 to 2002-10, 2007-10 to 2009-03, 2020-02 to 2020-03, 2022-01 to 2022-10), plus a static scenario
-  replay of each strategy's weights at the window start on the industry returns.
+  replay of each strategy's weights for the month before the episode, held through the episode (the decision that applies to the episode's first month).
 
 ## 7. Statistics
 
@@ -106,4 +106,12 @@ A1 (recorded before the first out-of-sample run). Exact test statistics and p-va
 - Bootstrap: stationary, mean block 12 months, B = 2000, seed 0. Family correction: Benjamini-Hochberg over the six
   primary p-values.
 - Subperiod and cost sensitivities are reported without a test. The primary run uses 10 bp costs.
+- Robustness (outside the family): Sharpe differences against the cost-fair benchmark EW-band (equal weight with the same
+  no-trade band), in the full, 1976- and 1990-onward periods. Added after the primary run because H3's benchmark
+  (monthly-rebalanced equal weight) pays more trading cost than the optimised strategies it is compared with.
+
+A2 (sample start). The design stated the sample would begin in July 1926, where the industry and Fama-French three-factor
+files start. The Momentum file begins in January 1927, and the common sample is the intersection of all files, so the
+sample is January 1927 to September 2026 (1,197 months). The out-of-sample period is therefore January 1937 onward. No month was removed for
+any other reason.
 

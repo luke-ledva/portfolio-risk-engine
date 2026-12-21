@@ -1,8 +1,24 @@
 """Long-only, fully invested portfolio rules. Every rule returns weights with w >= 0, sum(w) = 1 and w <= cap."""
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 from scipy.optimize import linprog, minimize
+
+
+def _quiet_slsqp(fn):
+    """SciPy's SLSQP warns when its line search evaluates trial points outside the box. Those points are never
+    returned: the final solution is checked against the bounds and budget in _check (and in the tests), so the warning
+    is suppressed here and nowhere else."""
+    def wrapped(*args, **kwargs):
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", message="Values in x were outside bounds")
+            return fn(*args, **kwargs)
+    return wrapped
+
+
+minimize = _quiet_slsqp(minimize)
 
 
 def _check(res, name: str) -> np.ndarray:

@@ -14,6 +14,18 @@ EPISODES = {
 }
 
 
+def episode_target_index(oos_dates: pd.DatetimeIndex, start: str) -> int | None:
+    """Index into the out-of-sample target array for the first month of an episode.
+
+    The decision for month j is made from data before month j and applied to month j's return. The weights in force
+    during an episode that starts in month j are therefore the target at index j. None if the episode starts before the
+    out-of-sample period."""
+    a = pd.Timestamp(start)
+    if a < oos_dates[0]:
+        return None
+    return int(np.searchsorted(oos_dates.to_numpy(), a.to_datetime64(), side="left"))
+
+
 def realised_episode(net: pd.Series, start: str, end: str) -> dict:
     s = net.loc[start:end]
     if s.empty:
