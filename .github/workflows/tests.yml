@@ -1,0 +1,14 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          # Pinned dependencies in requirements-lock.txt were produced on Python 3.12.
+          python-version: "3.12"
+      - run: pip install --upgrade pip && pip install -r requirements-lock.txt && pip install -e . --no-deps
+      # Raw French library data is not in the repository, so the real-data tests skip in CI.
+      - run: pytest -q

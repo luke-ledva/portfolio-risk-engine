@@ -97,11 +97,14 @@ def bootstrap_inference(stat: Callable[[np.ndarray], float], n: int, mean_block:
         return {"point": point, "ci_lo": np.nan, "ci_hi": np.nan, "p_two": np.nan, "p_gt0": np.nan,
                 "p_lt0": np.nan, "blocks": n_blocks}
     lo, hi = np.percentile(draws, [2.5, 97.5])
-    centred = draws - point  # distribution under H0 that the statistic is zero
+    # Null-shifted bootstrap (Davison & Hinkley 1997, sec. 4.4): the bootstrap distribution is shifted so that its
+    # centre is the null value 0, i.e. centred = draws - point. The one-sided p-value is the share of null-shifted
+    # draws at least as extreme as the observed statistic in the direction of the alternative.
+    centred = draws - point
     B_eff = len(draws)
     p_two = float(np.mean(np.abs(centred) >= abs(point)))
-    p_gt0 = float(np.mean(draws <= 0))   # H1: statistic > 0 (centred draws beyond -point)
-    p_lt0 = float(np.mean(draws >= 0))   # H1: statistic < 0
+    p_gt0 = float(np.mean(centred >= point))   # alternative: statistic > 0
+    p_lt0 = float(np.mean(centred <= point))   # alternative: statistic < 0
     floor = 1.0 / B_eff
     return {"point": point, "ci_lo": float(lo), "ci_hi": float(hi), "p_two": max(p_two, floor),
             "p_gt0": max(p_gt0, floor), "p_lt0": max(p_lt0, floor), "blocks": n_blocks}

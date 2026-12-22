@@ -25,13 +25,14 @@ The minimum-variance and minimum-CVaR portfolios had lower volatility, lower dra
 |---|---|---|---|---|---|---|
 | H1 | vol(MV-S) − vol(EW) | −1.04 pp | [−1.28, −0.81] | <0.001 | 0.001 | Supported |
 | H2 | ES95(CVaR) − ES95(EW) | −1.95 pp | [−2.57, −1.31] | <0.001 | 0.001 | Supported |
-| H3 | Sharpe(RP) − Sharpe(EW) | +0.024 | [0.007, 0.042] | 0.012 | 0.018 | Rejected at 5% (see caveat) |
-| H4 | Sharpe(MV-H) − Sharpe(EW) | +0.004 | [−0.094, 0.099] | 0.55 | 0.55 | Not supported |
+| H3 | Sharpe(RP) − Sharpe(EW) | +0.024 | [0.007, 0.042] | 0.012 | 0.018 | Rejected at 5% (benchmark-dependent, see section 3) |
+| H4 | Sharpe(MV-H) − Sharpe(EW) | +0.004 | [−0.094, 0.099] | 0.53 | 0.53 | Not supported |
 | H5 | Sharpe(MV-S band) − Sharpe(MV-S) + 0.05 | +0.049 | [0.038, 0.060] | <0.001 | 0.001 | Supported |
 | H6 | Monthly alpha of MV-S on Mkt-RF, SMB, HML, Mom | +0.0010 | t = 1.96 (Newey-West) | 0.025 | 0.030 | Alpha ≤ 0 refuted at 5% |
 
 Notes:
-- p-values from the stationary bootstrap (mean block 12 months, B = 2,000, seed 0) are floored at 1/B = 0.0005. "<0.001" means the floor was reached, so the true value is at most that. One-sided p-values use a reflected centring of the bootstrap distribution (see AUDIT.md, section E).
+- H1 to H5 p-values come from the stationary bootstrap (mean block 12 months, B = 2,000, seed 0), using the null-shifted convention for one-sided tests (DESIGN.md A3). They are floored at 1/B = 0.0005, so "<0.001" means the floor was reached and the true value is at most that.
+- H6 uses the Newey-West t-statistic of the alpha (one-sided, t distribution with n − 5 degrees of freedom); no bootstrap is involved.
 - H5's test is a threshold check: the Sharpe loss from banding is below 0.05. Banding reduces turnover by 60% (CI 56% to 65%), so the trading saving is large.
 - H1 and H2 test risk measures, so they are not comparisons of return. The minimum-variance portfolio's lower volatility is an ex-post result over this sample; it is not a forecast.
 

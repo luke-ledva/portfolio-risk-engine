@@ -110,6 +110,13 @@ A1 (recorded before the first out-of-sample run). Exact test statistics and p-va
   no-trade band), in the full, 1976- and 1990-onward periods. Added after the primary run because H3's benchmark
   (monthly-rebalanced equal weight) pays more trading cost than the optimised strategies it is compared with.
 
+A3 (one-sided bootstrap p-values, before publication). The first run used a reflected tail, p = P*(draws <= 0) for
+statistic > 0. That equals the standard null-shifted test only if the bootstrap distribution is symmetric. The standard
+convention (Davison and Hinkley 1997, sec. 4.4) is p = P*(draws - point >= point) for statistic > 0, and
+p = P*(draws - point <= point) for statistic < 0. The two-sided test was already of this form. All one-sided p-values
+are now computed with the standard convention. The change was made because the convention was wrong for asymmetric
+bootstrap distributions, not because of the direction of any result; both sets of values are reported in AUDIT.md.
+
 A2 (sample start). The design stated the sample would begin in July 1926, where the industry and Fama-French three-factor
 files start. The Momentum file begins in January 1927, and the common sample is the intersection of all files, so the
 sample is January 1927 to September 2026 (1,197 months). The out-of-sample period is therefore January 1937 onward. No month was removed for

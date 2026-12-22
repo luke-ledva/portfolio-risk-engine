@@ -48,7 +48,7 @@
 | H1 | vol(MV-S) - vol(EW) | -0.0104 | -0.0128 | -0.0081 | 0.0005 | 0.0010 | p_two | True |
 | H2 | ES95(CVaR) - ES95(EW) | -0.0195 | -0.0257 | -0.0131 | 0.0005 | 0.0010 | p_lt0 | True |
 | H3 | Sharpe(RP) - Sharpe(EW) | 0.0237 | 0.0072 | 0.0422 | 0.0120 | 0.0180 | p_two | True |
-| H4 | Sharpe(MV-H) - Sharpe(EW) | 0.0044 | -0.0939 | 0.0989 | 0.5500 | 0.5500 | p_lt0 | False |
+| H4 | Sharpe(MV-H) - Sharpe(EW) | 0.0044 | -0.0939 | 0.0989 | 0.5260 | 0.5260 | p_lt0 | False |
 | H5 | Sharpe(MV-S band) - Sharpe(MV-S) + 0.05 | 0.0487 | 0.0379 | 0.0595 | 0.0005 | 0.0010 | p_gt0 | True |
 | H6 | alpha(MV-S, FF4 + Mom) | 0.0010 |  |  | 0.0251 | 0.0302 | p_gt0 | True |
 

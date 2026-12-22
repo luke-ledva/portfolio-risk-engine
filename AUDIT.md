@@ -51,10 +51,10 @@ and reproducibility (`run_all.py` rerun byte-identical) all passed. Findings and
 | minor, doc | DESIGN.md line 17 still said 1926-07; A2 wording said all factor files start in 1927 (only Momentum does) | Line 17 now says 1927-01; A2 reworded to say the Momentum file sets the start. |
 | minor, doc | DESIGN.md said robustness periods end 2025; code runs through 2026-09 | Design text corrected to "through 2026-09". |
 | minor, doc | DESIGN.md described the static replay as weights "at the window start"; code uses the month before the episode | Design text corrected. |
-| minor, method | One-sided bootstrap p-values use a reflected centring (p = P*(draws <= 0)). This equals the textbook centred test only if the bootstrap is symmetric. H4: 0.550 by code vs 0.526 in the textbook form. | Not changed; the form is stated in RESULTS.md. No decision changes. |
+| minor, method | One-sided bootstrap p-values used a reflected centring (p = P*(draws <= 0)). This equals the textbook null-shifted test only if the bootstrap is symmetric. H4: 0.550 by the old code vs 0.526 by the null-shifted form. | Fixed before publication: the null-shifted convention is now used (DESIGN.md A3). H4 p changes from 0.550 to 0.526. No decision changes. Other hypothesis p-values were unchanged. |
 | minor, reporting | p-values are floored at 1/B = 0.0005. H1, H2 and H5 are bounds, not estimates. | RESULTS.md reports them as "<0.001". |
 | minor, accounting | Initial build is free (backtest.py), applied identically to all strategies, one month only | Disclosed here. |
 | nit, code | Column `max_drift` in the band log is misnamed; unused in reported numbers | Not changed (no reported number depends on it). |
 | nit, method | VaR backtest compares ex-ante gross VaR with net returns (slightly conservative) | Immaterial at 10 bp; not changed. |
 | nit, presentation | H1 is reported as a monthly std difference | Kept per A1; annualised values can be added later. |
-| nit, tests | Brief quoted a test count of 45 or 47 | Repository has 25 tests, all passing. |
+| nit, tests | Brief quoted a test count of 45 or 47 | Repository has 28 tests after the report-number test was added; all pass. |
