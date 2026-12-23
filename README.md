@@ -17,7 +17,7 @@ These are different claims, and the project tests them separately.
 | Band rebalancing keeps most of the Sharpe ratio at much lower turnover | H5: Sharpe loss from banding below 0.05; turnover down about 60% | **Supported** |
 | Risk parity has a higher Sharpe ratio than equal weight | H3: +0.024, CI [0.007, 0.042], p = 0.012 against monthly-rebalanced EW | **Significant against that benchmark only**; not significant against a cost-fair benchmark with the same band (+0.007, CI [−0.016, 0.031]) |
 | Mean-variance with sample means beats equal weight | H4: +0.004, CI [−0.094, 0.099], p = 0.53 | **Not supported** |
-| Minimum variance earns a return not explained by the four factors | H6: alpha +0.10% a month, Newey-West t = 1.96, p = 0.025 (q = 0.03) | **Refuted at 5%**, but the factor set has no low-volatility factor, so this is an unexplained residual, not a tradable premium |
+| Minimum-variance alpha is nonpositive after four-factor adjustment (null hypothesis) | H6: alpha +0.10% a month, Newey-West t = 1.96, p = 0.025 (q = 0.03) | **Null rejected at 5%**, but the factor set has no low-volatility factor, so this is an unexplained residual, not a tradable premium |
 
 Lower risk is a measured property of the portfolio. An outperformance claim needs a significant excess return after costs against a fair benchmark, and in this project that holds only for one comparison that depends on its benchmark. A lower Sharpe ratio is not a loss of capital protection, and a higher Sharpe ratio over 90 years is not a forecast.
 
